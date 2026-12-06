@@ -1,0 +1,46 @@
+How to run Island Escape on your own PC
+
+What you need
+
+Windows with Visual Studio 2022, including the "ASP.NET and web development" workload and the .NET Framework 4.8 targeting pack.
+SQL Server 2019 or newer (Developer edition recommended; Express also works for the site) and SSMS.
+No NuGet restore or internet is needed, because the libraries are bundled with the project.
+
+1. Create the database
+
+In SSMS, connect to your SQL Server instance.
+Open Database/IslandEscape_Schema.sql and run the whole script. This creates IslandEscapeDB, the tables, the purchase-history view and the seed packages. It will print a reminder that Section 6 must be re-run later, which is expected.
+
+2. Add the ASP.NET membership and role tables
+
+Open a normal Command Prompt and run this, changing -S to your instance name:
+
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\aspnet_regsql.exe -S localhost -E -d IslandEscapeDB -A mr
+
+For a named instance, use something like -S localhost\MSSQLSERVER01.
+
+3. Re-run Section 6 of the schema script
+
+In SSMS, highlight only Section 6 and execute it. It adds the foreign keys that link the business tables to aspnet_Users.
+
+4. Point the site at your SQL Server
+
+In Website/Web.config, edit the connection string IslandEscapeDb. It currently targets a named instance:
+
+Data Source=localhost\MSSQLSERVER01;Initial Catalog=IslandEscapeDB;Integrated Security=True
+
+Change Data Source to match your instance:
+
+localhost for a default instance
+.\SQLEXPRESS for Express
+localhost\YOURINSTANCE for a named instance
+
+Windows authentication is used, so your Windows account needs access to the database.
+
+5. Run the site
+
+Open IslandEscape.sln in Visual Studio and press F5.
+On first run, Global.asax creates the roles and the admin account.
+Admin login is at /AdminPortal/Login.aspx with username admin and password Isl@nd2026!.
+You can change these in the Bootstrap:* settings in Web.config.
+Password-recovery emails are simulated. They are saved as .eml files in C:\IslandEscapeMail. The folder is created automatically, or you can create it yourself and change MailPickupFolder in Web.config if you want.
