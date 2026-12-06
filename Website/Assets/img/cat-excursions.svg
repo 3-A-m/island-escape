@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Chamarel mountains and waterfall illustration">
+  <rect width="800" height="450" fill="#CFE9E6"/>
+  <circle cx="660" cy="90" r="52" fill="#F2B33D"/>
+  <path d="M0 340 L210 110 L360 260 L470 170 L680 340 Z" fill="#0A4547"/>
+  <path d="M360 260 L470 170 L680 340 L360 340 Z" fill="#0E6E63"/>
+  <rect x="430" y="238" width="26" height="102" fill="#DDEEEC"/>
+  <ellipse cx="443" cy="348" rx="60" ry="16" fill="#DDEEEC"/>
+  <rect y="340" width="800" height="110" fill="#12807A"/>
+  <g fill="#E4593B">
+    <rect x="120" y="358" width="90" height="16" rx="8"/>
+    <rect x="300" y="380" width="70" height="14" rx="7"/>
+    <rect x="560" y="366" width="110" height="16" rx="8"/>
+  </g>
+  <g fill="#F2B33D">
+    <rect x="230" y="374" width="56" height="14" rx="7"/>
+    <rect x="470" y="386" width="66" height="12" rx="6"/>
+  </g>
+  <path d="M690 320 C 686 282 690 254 700 234" stroke="#083A3C" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <g fill="#0E6E63">
+    <path d="M700 234 C 676 214 648 212 624 224 C 652 222 680 228 700 234 Z"/>
+    <path d="M700 234 C 718 208 748 202 774 212 C 748 213 722 224 700 234 Z"/>
+  </g>
+</svg>

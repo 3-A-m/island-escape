@@ -1,0 +1,122 @@
+<%@ Master Language="C#" CodeFile="Site.Master.cs" Inherits="SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Island Escape Adventures</title>
+    <link rel="icon" type="image/svg+xml" href="~/Assets/img/logo.svg" runat="server" id="favIcon" />
+    <link href="~/Assets/css/bootstrap.min.css" rel="stylesheet" runat="server" id="cssBootstrap" />
+    <link href="~/Assets/css/bootstrap-icons.min.css" rel="stylesheet" runat="server" id="cssIcons" />
+    <link href="~/Assets/css/island-escape.css" rel="stylesheet" runat="server" id="cssSite" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+<form id="frmMain" runat="server">
+
+    <nav class="navbar navbar-expand-lg iea-navbar sticky-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand iea-brand d-flex align-items-center gap-2" runat="server" href="~/Default.aspx">
+                <img src="~/Assets/img/logo.svg" runat="server" alt="Island Escape Adventures logo" width="34" height="34" />
+                <span>Island <em>Escape</em></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+                    aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" runat="server" href="~/Default.aspx">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" runat="server" href="~/Packages.aspx">Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" runat="server" href="~/About.aspx">About</a></li>
+                    <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact.aspx">Contact</a></li>
+                </ul>
+                <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                    <asp:LoginView ID="lvMain" runat="server">
+                        <AnonymousTemplate>
+                            <li class="nav-item"><a class="nav-link" runat="server" href="~/Account/Login.aspx">Sign in</a></li>
+                            <li class="nav-item">
+                                <a class="btn iea-btn-coral btn-sm px-3" runat="server" href="~/Account/Register.aspx">Join free</a>
+                            </li>
+                        </AnonymousTemplate>
+                        <LoggedInTemplate>
+                            <li class="nav-item">
+                                <a class="nav-link position-relative" runat="server" href="~/Cart.aspx" title="Shopping cart">
+                                    <i class="bi bi-bag" aria-hidden="true"></i> Cart
+                                    <asp:Label ID="lblCartCount" runat="server" CssClass="iea-cart-badge" Visible="false" />
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                                    <asp:LoginName ID="lnUser" runat="server" />
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" runat="server" href="~/Account/Profile.aspx">My profile</a></li>
+                                    <li><a class="dropdown-item" runat="server" href="~/PurchaseHistory.aspx">Purchase history</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <asp:LoginStatus ID="lsMain" runat="server" LogoutAction="Redirect"
+                                            LogoutPageUrl="~/Default.aspx" LogoutText="Sign out" CssClass="dropdown-item" />
+                                    </li>
+                                </ul>
+                            </li>
+                        </LoggedInTemplate>
+                    </asp:LoginView>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </main>
+
+    <footer class="iea-footer mt-auto">
+        <svg class="iea-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 30 C 240 60 480 0 720 30 C 960 60 1200 0 1440 30 L1440 60 L0 60 Z" fill="#0B4F52" />
+        </svg>
+        <div class="iea-footer-body">
+            <div class="container py-4">
+                <div class="row gy-4">
+                    <div class="col-lg-5">
+                        <p class="iea-brand fs-5 mb-2">Island <em>Escape</em> Adventures</p>
+                        <p class="small mb-0 iea-footer-muted">
+                            Hotels, dining, transfers, excursions and sea activities across Mauritius,
+                            bookable in one place. A student project for module WAT2133C.
+                        </p>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <p class="fw-semibold small text-uppercase mb-2">Explore</p>
+                        <ul class="list-unstyled small">
+                            <li><a runat="server" href="~/Packages.aspx" class="iea-footer-link">All packages</a></li>
+                            <li><a runat="server" href="~/About.aspx" class="iea-footer-link">About us</a></li>
+                            <li><a runat="server" href="~/Contact.aspx" class="iea-footer-link">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <p class="fw-semibold small text-uppercase mb-2">Get in touch</p>
+                        <ul class="list-unstyled small iea-footer-muted">
+                            <li><i class="bi bi-geo-alt me-1" aria-hidden="true"></i> Royal Road, Grand Baie, Mauritius</li>
+                            <li><i class="bi bi-telephone me-1" aria-hidden="true"></i> +230 5 123 4567</li>
+                            <li><i class="bi bi-envelope me-1" aria-hidden="true"></i> hello@islandescape.mu</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="iea-footer-hr" />
+                <p class="small mb-0 iea-footer-muted">&copy; <%: DateTime.Now.Year %> Island Escape Adventures. Built by Isaac for WAT2133C.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" id="btnBackTop" class="iea-back-top" aria-label="Back to top">
+        <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="<%: ResolveUrl("~/Assets/js/jquery.min.js") %>"></script>
+    <script src="<%: ResolveUrl("~/Assets/js/bootstrap.bundle.min.js") %>"></script>
+    <script src="<%: ResolveUrl("~/Assets/js/island-escape.js") %>"></script>
+</form>
+</body>
+</html>

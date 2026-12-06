@@ -1,0 +1,580 @@
+/* ============================================================
+   Island Escape Adventures - island-escape.css
+   Palette drawn from Mauritius itself:
+     lagoon deep  #0B4F52   navbar, footer, headings
+     lagoon       #12807A   primary actions, links
+     sand         #FAF6EE   page background
+     coral        #E4593B   flamboyant-tree accent (prices, CTAs)
+     sun          #F2B33D   featured badge
+     ink          #22312F   body text
+   Display face: Outfit (bundled offline in Assets/fonts)
+   ============================================================ */
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../fonts/outfit-latin-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../fonts/outfit-latin-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../fonts/outfit-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --iea-lagoon-deep: #0B5D8A; /* deep sea blue - headings, navbar, hero gradient */
+    --iea-lagoon: #2E9BD6; /* bright sea blue - buttons, links, active states */
+    --iea-lagoon-soft: #E3F4FC; /* light sky-blue tint - chip backgrounds, hover fills */
+    --iea-sand: #FAF6EE;
+    --iea-coral: #E4593B;
+    --iea-coral-dark: #C2452B;
+    --iea-sun: #F2B33D;
+    --iea-ink: #22312F;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--iea-sand);
+    color: var(--iea-ink);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.iea-hero-photo {
+    background-image: linear-gradient(115deg, rgba(11, 93, 138, .85) 0%, rgba(11, 93, 138, .58) 45%, rgba(11, 93, 138, .18) 75%), url('../img/hero-photo.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, .iea-brand {
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+    letter-spacing: -0.01em;
+    color: var(--iea-lagoon-deep);
+}
+
+.iea-brand {
+    font-weight: 700;
+}
+
+    .iea-brand em {
+        font-style: normal;
+        color: var(--iea-coral);
+    }
+
+a {
+    color: var(--iea-lagoon);
+}
+
+    a:hover {
+        color: var(--iea-lagoon-deep);
+    }
+
+/* ---- Navbar -------------------------------------------------- */
+.iea-navbar {
+    background-color: var(--iea-lagoon-deep);
+    transition: box-shadow .25s ease;
+}
+
+    .iea-navbar.iea-scrolled {
+        box-shadow: 0 4px 18px rgba(11, 79, 82, .35);
+    }
+
+body .iea-navbar .nav-link,
+body .iea-navbar .navbar-brand,
+body .iea-navbar .dropdown-toggle {
+    color: #F4FBFA;
+    transition: color .2s ease, transform .2s ease !important;
+    display: inline-block;
+}
+
+    body .iea-navbar .nav-link:hover,
+    body .iea-navbar .nav-link:focus {
+        color: var(--iea-sun) !important;
+        transform: scale(1.05);
+    }
+
+.iea-navbar .navbar-toggler {
+    border-color: rgba(244, 251, 250, .4);
+}
+
+.iea-navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath stroke='%23F4FBFA' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.iea-cart-badge {
+    position: absolute;
+    top: 2px;
+    right: -6px;
+    background: var(--iea-coral);
+    color: #fff;
+    border-radius: 999px;
+    font-size: .65rem;
+    line-height: 1;
+    padding: 3px 6px;
+}
+
+/* ---- Buttons ------------------------------------------------- */
+body .btn {
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease !important;
+}
+
+.iea-btn-lagoon {
+    background-color: var(--iea-lagoon);
+    border: 1px solid var(--iea-lagoon);
+    color: #fff;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+    .iea-btn-lagoon:hover, .iea-btn-lagoon:focus {
+        background-color: var(--iea-lagoon-deep);
+        border-color: var(--iea-lagoon-deep);
+        color: #fff;
+    }
+
+.iea-btn-coral {
+    background-color: var(--iea-coral);
+    border: 1px solid var(--iea-coral);
+    color: #fff;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+    .iea-btn-coral:hover, .iea-btn-coral:focus {
+        background-color: var(--iea-coral-dark);
+        border-color: var(--iea-coral-dark);
+        color: #fff;
+    }
+
+.btn:focus-visible, a:focus-visible, .form-control:focus {
+    outline: 3px solid var(--iea-sun);
+    outline-offset: 1px;
+    box-shadow: none;
+}
+
+/* ---- Hero ---------------------------------------------------- */
+.iea-hero {
+    background-color: var(--iea-lagoon-deep);
+    color: #F4FBFA;
+    overflow: hidden;
+}
+
+    .iea-hero h1 {
+        color: #fff;
+        font-size: clamp(2rem, 4.5vw, 3.4rem);
+    }
+
+        .iea-hero h1 em {
+            font-style: normal;
+            color: var(--iea-sun);
+        }
+
+    .iea-hero p.lead {
+        color: #CFE7E4;
+        max-width: 34rem;
+    }
+
+.iea-hero-art {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---- Section rhythm ------------------------------------------ */
+.iea-section {
+    padding: 3.5rem 0;
+}
+
+.iea-eyebrow {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--iea-coral);
+}
+
+/* ---- Package cards ------------------------------------------- */
+body .iea-card {
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(34, 49, 47, .06);
+    transition: transform .28s cubic-bezier(.22, .61, .36, 1), box-shadow .28s cubic-bezier(.22, .61, .36, 1);
+    height: 100%;
+    will-change: transform;
+}
+
+    body .iea-card:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 6px 16px rgba(11, 79, 82, .12);
+    }
+
+.iea-card .card-img-top {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.iea-card .iea-price {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--iea-coral);
+    font-size: 1.15rem;
+}
+
+.iea-chip {
+    display: inline-block;
+    background: var(--iea-lagoon-soft);
+    color: var(--iea-lagoon-deep);
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 600;
+    padding: .2rem .6rem;
+}
+
+.iea-featured {
+    position: absolute;
+    top: .7rem;
+    left: .7rem;
+    background: var(--iea-sun);
+    color: #5C420C;
+    font-size: .7rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: .25rem .65rem;
+}
+
+/* ---- Category pills (Packages page) -------------------------- */
+body .iea-pill {
+    border: 1px solid var(--iea-lagoon);
+    color: var(--iea-lagoon);
+    background: transparent;
+    border-radius: 999px;
+    padding: .35rem 1rem;
+    font-size: .85rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease !important;
+}
+
+    body .iea-pill:hover {
+        background: var(--iea-lagoon-soft);
+        transform: translateY(-2px);
+    }
+
+.iea-pill.active {
+    background: var(--iea-lagoon);
+    color: #fff;
+}
+
+/* ---- Forms & validation -------------------------------------- */
+body .iea-panel {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(34, 49, 47, .08);
+    padding: 2rem;
+    transition: transform .25s cubic-bezier(.22, .61, .36, 1), box-shadow .25s cubic-bezier(.22, .61, .36, 1) !important;
+}
+
+    body a:hover .iea-panel,
+    body .iea-panel:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(11, 79, 82, .15);
+    }
+
+.iea-validator {
+    color: var(--iea-coral-dark);
+    font-size: .8rem;
+    display: block;
+    margin-top: .15rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--iea-lagoon-deep);
+}
+
+/* ---- Tables / GridView --------------------------------------- */
+.iea-grid {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+    .iea-grid th {
+        background: var(--iea-lagoon-deep) !important;
+        color: #fff !important;
+        font-weight: 600;
+        font-size: .85rem;
+    }
+
+        .iea-grid th a {
+            color: #fff !important;
+            text-decoration: none;
+        }
+
+    .iea-grid td {
+        font-size: .9rem;
+        vertical-align: middle;
+    }
+
+    .iea-grid .pagination {
+        margin: .5rem;
+    }
+
+    .iea-grid input[type="text"],
+    .iea-grid input[type="password"],
+    .iea-grid select {
+        max-width: 220px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+.iea-grid-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+/* ---- Footer -------------------------------------------------- */
+.iea-wave {
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin-bottom: -1px;
+}
+
+.iea-footer-body {
+    background: var(--iea-lagoon-deep);
+    color: #E8F4F2;
+}
+
+.iea-footer .iea-brand {
+    color: #fff;
+}
+
+.iea-footer-link {
+    color: #B8DBD7;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+    .iea-footer-link:hover {
+        color: var(--iea-sun);
+    }
+
+.iea-footer-muted {
+    color: #9FC6C2;
+}
+
+.iea-footer-hr {
+    border-color: rgba(232, 244, 242, .25);
+}
+
+/* ---- Back to top --------------------------------------------- */
+.iea-back-top {
+    position: fixed;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--iea-coral);
+    color: #fff;
+    display: none;
+    z-index: 1030;
+    transition: background-color .2s ease;
+}
+
+    .iea-back-top:hover {
+        background: var(--iea-coral-dark);
+    }
+
+/* ---- Utilities ----------------------------------------------- */
+.iea-bg-soft {
+    background: var(--iea-lagoon-soft);
+}
+
+.iea-stat {
+    background: #fff;
+    border-left: 4px solid var(--iea-lagoon);
+    border-radius: 10px;
+    padding: 1.1rem 1.3rem;
+}
+
+    .iea-stat .iea-stat-num {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        font-size: 1.8rem;
+        color: var(--iea-lagoon-deep);
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    .iea-card, .iea-navbar, .btn, .iea-navbar .nav-link, .iea-admin-nav .nav-link, .iea-pill, .iea-panel {
+        transition: none;
+    }
+
+        .iea-card:hover {
+            transform: none;
+        }
+
+        .iea-navbar .nav-link:hover, .iea-admin-nav .nav-link:hover {
+            transform: none;
+        }
+
+        .iea-pill:hover {
+            transform: none;
+        }
+
+        a:hover .iea-panel, .iea-panel:hover {
+            transform: none;
+        }
+}
+
+/* Keep the layout usable at the assignment's required 1024x768 with no horizontal scrolling */
+@media (max-width: 1024px) {
+    .iea-section {
+        padding: 2.5rem 0;
+    }
+}
+
+/* ---- Page headers & detail pages ---------------------------------- */
+.iea-page-head {
+    background: linear-gradient(135deg, var(--iea-lagoon-deep), var(--iea-lagoon));
+    color: #fff;
+}
+
+    .iea-page-head h1 {
+        color: #fff;
+    }
+
+    .iea-page-head .iea-eyebrow {
+        color: var(--iea-sun);
+    }
+
+.iea-pill-active,
+.iea-pill-active:hover {
+    background: var(--iea-lagoon);
+    border-color: var(--iea-lagoon);
+    color: #fff;
+}
+
+.iea-price-lg {
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--iea-lagoon-deep);
+}
+
+.iea-detail-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border: 1px solid rgba(11, 79, 82, .12);
+}
+
+.iea-radio-row label {
+    margin-right: 1.25rem;
+    margin-left: .35rem;
+}
+
+.iea-qty-group {
+    max-width: 150px;
+}
+
+    .iea-qty-group .form-control {
+        max-width: 60px;
+    }
+
+.iea-filterable {
+    transition: opacity .15s ease;
+}
+
+/* ---- Admin portal -------------------------------------------------- */
+.iea-admin-body {
+    background: #F2F0E9;
+}
+
+.iea-admin-nav {
+    background: var(--iea-ink);
+}
+
+    .iea-admin-nav .navbar-brand,
+    .iea-admin-nav .nav-link,
+    .iea-admin-nav .navbar-text {
+        color: #fff;
+        transition: color .2s ease, transform .2s ease;
+        display: inline-block;
+    }
+
+        .iea-admin-nav .nav-link:hover {
+            color: var(--iea-sun);
+            transform: scale(1.05);
+        }
+
+    .iea-admin-nav .navbar-toggler {
+        border-color: rgba(255,255,255,.4);
+    }
+
+    .iea-admin-nav .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+.iea-admin-tag {
+    background: var(--iea-coral);
+    color: #fff;
+    font-size: .65em;
+    padding: .2em .55em;
+    border-radius: 999px;
+    vertical-align: middle;
+}
+
+.iea-reply-block {
+    background: var(--iea-sand);
+    border-left: 3px solid var(--iea-lagoon);
+    padding: .75rem 1rem;
+    border-radius: 0;
+}
+
+.iea-admin-action-btn {
+    display: inline-block;
+    width: 90px;
+    text-align: center;
+}
+
+.iea-status-text {
+    display: inline-block;
+    width: 90px;
+    font-weight: 600;
+}
+
+.iea-status-active {
+    color: #1a7a3c;
+}
+
+.iea-status-retired {
+    color: #b3261e;
+}

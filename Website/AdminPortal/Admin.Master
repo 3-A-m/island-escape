@@ -1,0 +1,68 @@
+<%@ Master Language="C#" CodeFile="Admin.Master.cs" Inherits="AdminMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <%-- Requirement: admin site must not be indexed by search engines. --%>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin | Island Escape Adventures</title>
+    <link rel="icon" href="~/Assets/img/logo.svg" runat="server" />
+    <link href="~/Assets/css/bootstrap.min.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/bootstrap-icons.min.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/island-escape.css" rel="stylesheet" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body class="iea-admin-body">
+    <form id="frmAdmin" runat="server">
+
+        <nav class="navbar navbar-expand-lg iea-admin-nav">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand d-flex align-items-center gap-2" runat="server" href="~/AdminPortal/Default.aspx">
+                    <img src="~/Assets/img/logo.svg" runat="server" alt="" width="30" height="30" />
+                    <span>IEA <span class="iea-admin-tag">Admin</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav"
+                        aria-controls="adminNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="adminNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/AdminPortal/Default.aspx"><i class="bi bi-speedometer2" aria-hidden="true"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/AdminPortal/ManageOrders.aspx"><i class="bi bi-bag-check" aria-hidden="true"></i> Orders</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/AdminPortal/ManagePackages.aspx"><i class="bi bi-box-seam" aria-hidden="true"></i> Packages</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/AdminPortal/ManageQueries.aspx"><i class="bi bi-chat-left-text" aria-hidden="true"></i> Queries</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/AdminPortal/ManageCustomers.aspx"><i class="bi bi-people" aria-hidden="true"></i> Customers</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <asp:LoginView runat="server">
+                            <LoggedInTemplate>
+                                <li class="nav-item d-flex align-items-center me-2">
+                                    <span class="navbar-text small">Signed in as <asp:LoginName runat="server" /></span>
+                                </li>
+                                <li class="nav-item">
+                                    <asp:LoginStatus runat="server" LogoutAction="Redirect"
+                                        LogoutPageUrl="~/Default.aspx" LogoutText="Sign out"
+                                        CssClass="btn btn-sm btn-outline-light" />
+                                </li>
+                            </LoggedInTemplate>
+                        </asp:LoginView>
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-sm iea-btn-coral" runat="server" href="~/Default.aspx" target="_blank">View site</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="py-4 px-lg-3">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+    </form>
+    <script src="/Assets/js/jquery.min.js"></script>
+    <script src="/Assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/Assets/js/island-escape.js"></script>
+</body>
+</html>

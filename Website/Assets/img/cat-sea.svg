@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Catamaran and sea life illustration">
+  <rect width="800" height="450" fill="#CFE9E6"/>
+  <circle cx="130" cy="90" r="50" fill="#F2B33D"/>
+  <rect y="210" width="800" height="240" fill="#12807A"/>
+  <rect y="330" width="800" height="120" fill="#0E6E63"/>
+  <path d="M300 208 L520 208 L488 244 L332 244 Z" fill="#FAF6EE"/>
+  <path d="M404 208 L404 84 L494 196 L416 196 Z" fill="#E4593B"/>
+  <path d="M396 96 L396 208" stroke="#FAF6EE" stroke-width="7"/>
+  <g stroke="#F4FBFA" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.8">
+    <path d="M80 268 q22 -16 44 0 q22 -16 44 0"/>
+    <path d="M560 282 q22 -16 44 0 q22 -16 44 0"/>
+    <path d="M200 300 q20 -14 40 0"/>
+  </g>
+  <g fill="#F2B33D">
+    <path d="M240 380 l44 -18 v36 Z"/>
+    <circle cx="236" cy="380" r="13"/>
+  </g>
+  <g fill="#E4593B">
+    <path d="M620 396 l38 -16 v32 Z"/>
+    <circle cx="616" cy="396" r="11"/>
+  </g>
+  <g fill="#FAF6EE" opacity="0.7">
+    <circle cx="300" cy="356" r="5"/>
+    <circle cx="312" cy="342" r="4"/>
+    <circle cx="322" cy="330" r="3"/>
+  </g>
+</svg>

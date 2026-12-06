@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Creole dining illustration">
+  <rect width="800" height="450" fill="#F6E4D6"/>
+  <circle cx="400" cy="500" r="290" fill="#E4593B" opacity="0.15"/>
+  <rect x="120" y="300" width="560" height="24" rx="12" fill="#0B4F52"/>
+  <ellipse cx="400" cy="290" rx="150" ry="26" fill="#FAF6EE"/>
+  <ellipse cx="400" cy="284" rx="118" ry="18" fill="#DDEEEC"/>
+  <path d="M310 282 C 310 220 490 220 490 282 Z" fill="#12807A"/>
+  <circle cx="400" cy="222" r="14" fill="#F2B33D"/>
+  <g stroke="#C2452B" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M355 190 q10 -22 0 -44"/>
+    <path d="M400 180 q10 -22 0 -44"/>
+    <path d="M445 190 q10 -22 0 -44"/>
+  </g>
+  <rect x="180" y="252" width="12" height="60" rx="6" fill="#0B4F52"/>
+  <path d="M172 252 v-26 M186 252 v-26 M200 252 v-26" stroke="#0B4F52" stroke-width="8" stroke-linecap="round"/>
+  <path d="M612 238 a20 34 0 1 0 0 68 Z" fill="#0B4F52"/>
+  <rect x="606" y="300" width="12" height="24" fill="#0B4F52"/>
+</svg>
